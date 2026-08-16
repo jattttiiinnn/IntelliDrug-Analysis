@@ -3,7 +3,7 @@
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-web%20workspace-009688.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Status](https://img.shields.io/badge/Status-Active-success.svg)
 
@@ -11,7 +11,7 @@
 
 *Transform 90 days of pharmaceutical research into 4 hours with AI-powered analysis*
 
-[🚀 Live Demo](https://intellidrug-ai.streamlit.app) | [📹 Video Demo](#) | [📊 Presentation](#) | [📝 Case Study](#)
+[🚀 Live Demo](#) | [📹 Video Demo](#) | [📊 Presentation](#) | [📝 Case Study](#)
 
 </div>
 
@@ -132,7 +132,7 @@ graph TD
 
 ### Core Technologies
 - **Python 3.10+** - Main programming language
-- **Streamlit** - Web application framework
+- **FastAPI + vanilla web UI** - API service and responsive research workspace
 - **Google Gemini 1.5 Pro** - Large language model for reasoning
 - **LangGraph** - Multi-agent orchestration framework
 - **asyncio** - Asynchronous execution
@@ -144,7 +144,7 @@ graph TD
 - **ChromaDB** - Vector database for semantic search (optional)
 
 ### Deployment
-- **Streamlit Cloud** - Hosting and deployment
+- **Uvicorn / any ASGI host** - Hosting and deployment
 - **GitHub Actions** - CI/CD pipeline
 
 ---
@@ -193,12 +193,12 @@ graph TD
 
 5. **Run the application**
    ```bash
-   streamlit run app.py
+   uvicorn app:app --reload
    ```
 
 6. **Open in browser**
    ```
-   http://localhost:8501
+   http://127.0.0.1:8000
    ```
 
 ---
@@ -248,7 +248,9 @@ Query 3:
 
 ```
 intellidrug-ai/
-├── app.py                          # Main Streamlit application
+├── app.py                          # FastAPI application entrypoint
+├── server.py                       # Analysis API and job orchestration
+├── web/                            # Responsive browser workspace
 ├── master_agent.py                 # Master orchestrator agent
 ├── agents/
 │   ├── __init__.py
@@ -342,7 +344,7 @@ tests/test_master_agent.py ....                                          [100%]
 
 ## 🚢 Deployment
 
-### Deploy to Streamlit Cloud (Recommended)
+### Deploy to an ASGI host
 
 1. **Push to GitHub**
    ```bash
@@ -351,16 +353,14 @@ tests/test_master_agent.py ....                                          [100%]
    git push origin main
    ```
 
-2. **Deploy on Streamlit Cloud**
-   - Go to [share.streamlit.io](https://share.streamlit.io/)
-   - Connect your GitHub repository
-   - Select `app.py` as main file
-   - Add `GEMINI_API_KEY` in secrets
-   - Click "Deploy"
+2. **Configure the web service**
+   - Set the start command to `uvicorn app:app --host 0.0.0.0 --port $PORT`.
+   - Add `GEMINI_API_KEY` as a private environment variable.
+   - Ensure the service has persistent write access to the `reports/` directory.
 
 3. **Your app will be live at:**
    ```
-   https://yourusername-intellidrug-ai.streamlit.app
+   https://your-service-host.example
    ```
 
 ### Deploy with Docker
@@ -370,7 +370,7 @@ tests/test_master_agent.py ....                                          [100%]
 docker build -t intellidrug-ai .
 
 # Run container
-docker run -p 8501:8501 \
+docker run -p 8000:8000 \
   -e GEMINI_API_KEY=your_key \
   intellidrug-ai
 ```
@@ -384,7 +384,7 @@ docker run -p 8501:8501 \
 - **Analysis Speed**: 3.7 hours average (vs 90 days manual)
 - **Accuracy**: 87% on validation dataset
 - **API Cost**: ~$0.50 per comprehensive analysis
-- **System Uptime**: 99.9% on Streamlit Cloud
+- **System Uptime**: depends on the selected ASGI host and monitoring configuration
 
 ### Scalability
 
@@ -452,7 +452,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - **EY Techathon 6.0** - For providing the challenge framework
 - **Google Gemini Team** - For the powerful AI API
-- **Streamlit** - For the amazing web framework
+- **FastAPI** - For the API service powering the workspace
 - **Open Source Community** - For the incredible tools and libraries
 
 ---

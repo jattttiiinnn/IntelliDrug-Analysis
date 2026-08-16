@@ -15,7 +15,7 @@ grpcio-status==1.71.2
 httplib2==0.31.0
 idna==3.11
 proto-plus==1.26.1
-protobuf==4.25.3
+protobuf==5.26.1
 pyasn1==0.6.1
 pyasn1_modules==0.4.2
 pydantic==2.12.3
@@ -30,13 +30,11 @@ typing_extensions==4.15.0
 uritemplate==4.2.0
 urllib3==2.5.0
 fpdf2==2.6.0
-pandas==2.1.0
-streamlit==1.24.1
+pandas==2.1.2
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
 # Core Dependencies
 
-
-# # Streamlit (will be auto-installed by Streamlit Cloud, but pinning version)
-# streamlit==1.51.0
 
 # # Core Dependencies
 # python-dotenv==1.1.1

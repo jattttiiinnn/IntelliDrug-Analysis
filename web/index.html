@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070D" />
+    <title>IntelliDrug AI — Research workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="site-grid" aria-hidden="true"></div>
+    <main class="shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="IntelliDrug home"><span class="brand-mark">ID</span><span>INTELLIDRUG <i>AI</i></span></a>
+        <div class="topbar-meta"><span class="pulse"></span><span>System online</span><span class="divider"></span><span>Research workspace / v1.0</span></div>
+      </nav>
+
+      <section class="intro" id="intro">
+        <div class="intro-copy">
+          <p class="eyebrow"><span></span> Multi-agent drug intelligence</p>
+          <h1>Six research agents.<br /><em>One decisive signal.</em></h1>
+          <p class="lede">Map the clinical, commercial, patent, and operational landscape for a repurposing opportunity—through one coordinated intelligence scan.</p>
+          <div class="hero-readout"><span>6 SPECIALIST AGENTS</span><span>•</span><span>LOCAL EVIDENCE BASE</span><span>•</span><span>PDF OUTPUT</span></div>
+        </div>
+        <div class="network-panel" aria-label="Six research agents converge into synthesis">
+          <div class="network-caption"><span>LIVE ARCHITECTURE</span><span>01—06 / SYNTHESIS</span></div>
+          <svg class="agent-network" viewBox="0 0 560 390" role="img" aria-label="Patent, clinical, market, literature, sourcing, and internal knowledge agents converge into a synthesis node">
+            <defs>
+              <linearGradient id="networkLine" x1="0" x2="1"><stop stop-color="#4FD8FF" stop-opacity=".16"/><stop offset=".5" stop-color="#A374FF" stop-opacity=".9"/><stop offset="1" stop-color="#4FD8FF" stop-opacity=".16"/></linearGradient>
+              <radialGradient id="coreGlow"><stop stop-color="#A374FF" stop-opacity=".5"/><stop offset="1" stop-color="#4FD8FF" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g class="network-lines"><path d="M113 82 L280 194"/><path d="M113 193 L280 194"/><path d="M113 306 L280 194"/><path d="M447 82 L280 194"/><path d="M447 193 L280 194"/><path d="M447 306 L280 194"/></g>
+            <circle class="core-halo" cx="280" cy="194" r="91" fill="url(#coreGlow)"/>
+            <g class="network-node"><circle cx="113" cy="82" r="26"/><text x="113" y="86">01</text><text class="node-label" x="113" y="125">PATENT</text></g>
+            <g class="network-node"><circle cx="113" cy="193" r="26"/><text x="113" y="197">02</text><text class="node-label" x="113" y="236">CLINICAL</text></g>
+            <g class="network-node"><circle cx="113" cy="306" r="26"/><text x="113" y="310">03</text><text class="node-label" x="113" y="349">MARKET</text></g>
+            <g class="network-node"><circle cx="447" cy="82" r="26"/><text x="447" y="86">04</text><text class="node-label" x="447" y="125">LITERATURE</text></g>
+            <g class="network-node"><circle cx="447" cy="193" r="26"/><text x="447" y="197">05</text><text class="node-label" x="447" y="236">SOURCING</text></g>
+            <g class="network-node"><circle cx="447" cy="306" r="26"/><text x="447" y="310">06</text><text class="node-label" x="447" y="349">INTERNAL</text></g>
+            <g class="core-node"><circle cx="280" cy="194" r="49"/><circle cx="280" cy="194" r="35"/><text x="280" y="190">SYNTHESIS</text><text x="280" y="207">CORE</text></g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="command-card" aria-label="Start a new analysis">
+        <div class="bracket bracket-tl" aria-hidden="true"></div><div class="bracket bracket-br" aria-hidden="true"></div>
+        <div class="command-header"><div><p class="eyebrow"><span></span> Scan configuration</p><h2>Define the opportunity</h2></div><span class="local-tag">LOCAL DATASET</span></div>
+        <form id="analysis-form">
+          <label><span>01 / Molecule</span><input id="molecule" name="molecule" value="Metformin" autocomplete="off" placeholder="e.g. Metformin" required /></label>
+          <label><span>02 / Target indication</span><input id="disease" name="disease" value="NASH" autocomplete="off" placeholder="e.g. NASH" required /></label>
+          <button id="run-button" type="submit"><span>Initiate scan</span><span class="arrow">→</span></button>
+        </form>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <div class="example-row"><span>QUICK LOAD</span><button type="button" class="example" data-molecule="Aspirin" data-disease="Alzheimer's Disease">Aspirin / Alzheimer's</button><button type="button" class="example" data-molecule="Semaglutide" data-disease="Obesity">Semaglutide / Obesity</button></div>
+      </section>
+
+      <section id="workspace" class="workspace hidden" aria-live="polite">
+        <div class="workspace-heading"><div><p id="run-label" class="eyebrow"><span></span> Analysis in progress</p><h2 id="workspace-title">Building your evidence map</h2></div><div class="overall-progress"><div class="progress-gauge"><strong id="progress-value">0%</strong></div><span>research complete</span></div></div>
+        <div class="progress-track"><i id="progress-bar"></i></div>
+        <div id="agent-grid" class="agent-grid"></div>
+        <div id="results" class="results hidden"></div>
+      </section>
+
+      <footer><span>INTELLIDRUG AI</span><i></i><span>LOCAL CURATED DATASETS</span><i></i><span>Evidence synthesis for research exploration, not clinical or legal advice.</span></footer>
+    </main>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

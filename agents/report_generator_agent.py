@@ -148,11 +148,11 @@ class ReportGeneratorAgent:
         risks = master.get("risks", [])
         confidence_map = {
             "Patent": all_agent_results.get("patent_analysis", {}).get("confidence", 0),
-            "Clinical Trials": all_agent_results.get("clinical_trials_analysis", {}).get("confidence", 0),
+            "Clinical Trials": all_agent_results.get("clinical_analysis", {}).get("confidence", 0),
             "Market": all_agent_results.get("market_analysis", {}).get("confidence", 0),
-            "Web Intelligence": all_agent_results.get("web_intelligence_analysis", {}).get("confidence", 0),
+            "Web Intelligence": all_agent_results.get("web_analysis", {}).get("confidence", 0),
             "EXIM": all_agent_results.get("exim_analysis", {}).get("confidence", 0),
-            "Internal Knowledge": all_agent_results.get("internal_knowledge_analysis", {}).get("confidence", 0)
+            "Internal Knowledge": all_agent_results.get("internal_analysis", {}).get("confidence", 0)
         }
 
         pdf.set_font("Arial", "B", 13)  # Changed from Helvetica
@@ -187,7 +187,7 @@ class ReportGeneratorAgent:
         # -----------------------------
         pdf.add_page()
         self._add_section_header(pdf, "Clinical Evidence")
-        clinical = all_agent_results.get("clinical_trials_analysis", {})
+        clinical = all_agent_results.get("clinical_analysis", {})
         self._add_kv_block(pdf, {
             "Active Trials": clinical.get("active_trials", "N/A"),
             "Phases": clinical.get("phases", "N/A"),
@@ -218,9 +218,9 @@ class ReportGeneratorAgent:
         pdf.add_page()
         self._add_section_header(pdf, "Additional Intelligence")
 
-        web = all_agent_results.get("web_intelligence_analysis", {})
+        web = all_agent_results.get("web_analysis", {})
         exim = all_agent_results.get("exim_analysis", {})
-        internal = all_agent_results.get("internal_knowledge_analysis", {})
+        internal = all_agent_results.get("internal_analysis", {})
 
         pdf.set_font("Arial", "B", 13)  # Changed from Helvetica
         pdf.cell(0, 10, "Scientific Literature Support:", ln=True)
